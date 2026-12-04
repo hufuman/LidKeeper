@@ -1,7 +1,7 @@
 import Cocoa
 import ServiceManagement
 
-// MARK: - 温度读取（Apple Silicon，通过 IOHID 私有接口，无需 root）
+// MARK: - Temperature reading (Apple Silicon, via private IOHID API, no root needed)
 typealias HIDPtr = UnsafeMutableRawPointer
 @_silgen_name("IOHIDEventSystemClientCreate") func hidClientCreate(_ a: CFAllocator?) -> HIDPtr?
 @_silgen_name("IOHIDEventSystemClientSetMatching") func hidSetMatching(_ c: HIDPtr, _ m: CFDictionary) -> Int32
@@ -17,7 +17,7 @@ final class TempReader {
             _ = hidSetMatching(c, ["PrimaryUsagePage": 0xff00, "PrimaryUsage": 5] as CFDictionary)
         }
     }
-    /// 返回所有温度传感器中的最高值（℃）
+    /// Returns the highest reading across all temperature sensors (°C)
     func maxTemperature() -> Double? {
         guard let c = client, let arr = hidCopyServices(c)?.takeRetainedValue() else { return nil }
         var maxT: Double?
@@ -33,7 +33,7 @@ final class TempReader {
     }
 }
 
-// MARK: - pmset 控制（disablesleep 需要 root，一次性安装 sudoers 免密规则）
+// MARK: - pmset control (disablesleep needs root; a passwordless sudoers rule is installed once)
 enum Power {
     static let sudoersPath = "/etc/sudoers.d/lidkeeper"
 
@@ -43,10 +43,10 @@ enum Power {
         do { try p.run(); p.waitUntilExit(); return p.terminationStatus } catch { return -1 }
     }
 
-    /// sudo -n -l <cmd>：只检查该命令能否免密执行（返回 0 即可），不真正执行
+    /// sudo -n -l <cmd>: only checks whether the command can run without a password (exit 0); does not run it
     static var helperInstalled: Bool { run("/usr/bin/sudo", ["-n", "-l", "/usr/bin/pmset", "-a", "disablesleep", "1"]) == 0 }
 
-    /// 弹一次管理员授权，写入仅允许 pmset disablesleep 0/1 的免密规则
+    /// Prompts for admin authorization once and writes a passwordless rule allowing only pmset disablesleep 0/1
     static func installHelper() -> Bool {
         let user = NSUserName()
         let rule = "\(user) ALL=(root) NOPASSWD: /usr/bin/pmset -a disablesleep 0, /usr/bin/pmset -a disablesleep 1\n"
@@ -64,7 +64,7 @@ enum Power {
     }
     static func sleepNow() { _ = run("/usr/bin/pmset", ["sleepnow"]) }
 
-    /// 立即锁屏：优先用系统 login.framework 的 SACLockScreenImmediate（同 ⌃⌘Q），失败则让显示器睡眠
+    /// Lock the screen now: prefer SACLockScreenImmediate from login.framework (same as ⌃⌘Q); fall back to sleeping the display
     static func lockScreen() {
         typealias LockFn = @convention(c) () -> Int32
         if let h = dlopen("/System/Library/PrivateFrameworks/login.framework/Versions/Current/login", RTLD_NOW),
@@ -75,7 +75,7 @@ enum Power {
         }
     }
 
-    /// 卸载用：弹管理员授权，恢复正常睡眠并删除免密规则
+    /// For uninstall: prompts for admin authorization, restores normal sleep and removes the passwordless rule
     static func removeHelper() -> Bool {
         let script = "do shell script \"/usr/bin/pmset -a disablesleep 0; /bin/rm -f \(sudoersPath)\" with administrator privileges"
         var err: NSDictionary?
@@ -84,7 +84,7 @@ enum Power {
     }
 }
 
-// MARK: - 多语言（应用内切换，不依赖 .lproj）
+// MARK: - Localization (switchable in-app, no .lproj needed)
 enum Lang: String, CaseIterable {
     case system, zhHans = "zh-Hans", zhHant = "zh-Hant", en, ja
     var nativeName: String {
@@ -107,7 +107,7 @@ enum Lang: String, CaseIterable {
     }
 }
 
-/// 文案表：[简体, 繁體, English, 日本語]
+/// String table: [Simplified Chinese, Traditional Chinese, English, Japanese]
 let strings: [String: [String]] = [
     "temp":        ["当前温度：%@", "目前溫度：%@", "Temperature: %@", "現在の温度：%@"],
     "unknown":     ["未知", "未知", "Unknown", "不明"],
@@ -158,16 +158,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
     let reader = TempReader()
     let defaults = UserDefaults.standard
-    /// 用户意愿：只有用户在菜单里主动取消才会变 false，持久化保存，重启后仍然生效
+    /// User intent: only becomes false when the user turns it off in the menu; persisted across restarts
     var keepAwake: Bool {
         get { defaults.bool(forKey: "keepAwake") }
         set { defaults.set(newValue, forKey: "keepAwake") }
     }
-    /// 因过热或“立即睡眠”而临时放开睡眠，唤醒后自动恢复（不改变用户意愿）
+    /// Sleep temporarily allowed due to overheating or "Sleep Now"; restored on wake (user intent unchanged)
     var suspended = false
     var timer: Timer?
     var currentTemp: Double?
-    let thresholds = [0, 60, 70, 80, 90, 95]   // 0 = 关闭温度保护
+    let thresholds = [0, 60, 70, 80, 90, 95]   // 0 = overheat protection off
 
     var threshold: Int {
         get { defaults.object(forKey: "threshold") == nil ? 85 : defaults.integer(forKey: "threshold") }
@@ -175,24 +175,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationDidFinishLaunching(_ n: Notification) {
-        // 按保存的用户意愿恢复：开启过“保持唤醒”的（含重启后开机自启），继续保持
+        // Restore saved user intent: if Stay Awake was on (including after a reboot via launch at login), keep it on
         if keepAwake, Power.helperInstalled { Power.setDisableSleep(true) } else { Power.setDisableSleep(false) }
         NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(didWake),
                                                           name: NSWorkspace.didWakeNotification, object: nil)
         refresh()
         timer = Timer.scheduledTimer(withTimeInterval: 5, repeats: true) { [weak self] _ in self?.tick() }
     }
-    /// 退出（含关机/重启/注销）时放开睡眠，避免 App 不在时没有温度保护；用户意愿保留，下次启动恢复
+    /// On quit (including shutdown/restart/logout) allow sleep again, so the Mac is never kept awake without overheat protection; user intent is kept and restored on next launch
     func applicationWillTerminate(_ n: Notification) { if keepAwake { Power.setDisableSleep(false) } }
 
-    /// 唤醒后恢复保持唤醒（过热睡眠、手动睡眠、低电量等任何原因）
+    /// After wake, restore Stay Awake (whatever caused the sleep: overheating, manual sleep, low battery, etc.)
     @objc func didWake(_ n: Notification) {
         suspended = false
         if keepAwake { Power.setDisableSleep(true) }
         refresh()
     }
 
-    /// 临时睡眠：放开 disablesleep 再睡，不改用户意愿
+    /// Temporary sleep: release disablesleep, then sleep, without changing user intent
     func sleepKeepingPreference() {
         if keepAwake { suspended = true; Power.setDisableSleep(false) }
         Power.sleepNow()
@@ -220,7 +220,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             guard Power.setDisableSleep(true) else { return }
             keepAwake = true
             suspended = false
-            // 重启后也要保持，需要开机自启来恢复
+            // To stay on after a reboot, launch at login is needed to restore it
             if SMAppService.mainApp.status != .enabled { try? SMAppService.mainApp.register() }
         } else {
             Power.setDisableSleep(false)
@@ -241,7 +241,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         item.menu = buildMenu()
     }
 
-    /// 创建带 SF Symbol 图标的菜单项；symbols 按顺序尝试，兼容旧系统没有的符号
+    /// Creates a menu item with an SF Symbol icon; symbols are tried in order to cover ones missing on older systems
     func menuItem(_ title: String, _ symbols: [String], _ action: Selector?, key: String = "", tag: Int = 0,
                   on: Bool = false, enabled: Bool = true) -> NSMenuItem {
         let i = NSMenuItem(title: title, action: action, keyEquivalent: key)
@@ -263,7 +263,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         m.addItem(menuItem(L("keep"), [keepAwake ? "cup.and.saucer.fill" : "cup.and.saucer"], #selector(keepAction), on: keepAwake))
         m.addItem(.separator())
 
-        // 设置子菜单
+        // Settings submenu
         let settings = menuItem(L("settings"), ["gearshape"], nil)
         let sm = NSMenu(); sm.autoenablesItems = false
 
@@ -334,7 +334,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             e.runModal(); refresh(); return
         }
         if SMAppService.mainApp.status == .enabled { try? SMAppService.mainApp.unregister() }
-        let msg = L("uninstalled")   // 先取文案，清除设置后语言会回到跟随系统
+        let msg = L("uninstalled")   // Read the string first; clearing settings resets the language to the system default
         if let id = Bundle.main.bundleIdentifier { defaults.removePersistentDomain(forName: id) }
 
         let appURL = Bundle.main.bundleURL
