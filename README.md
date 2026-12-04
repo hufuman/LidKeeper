@@ -27,6 +27,8 @@
 
 ## Why
 
+I built LidKeeper because I run AI agents like Claude Code on long tasks, and every time the Mac went to sleep — or I closed the lid to walk away — the agent was paused mid-task.
+
 macOS sleeps the moment you close a MacBook's lid unless an external display, keyboard and power are attached ("clamshell mode"). Tools like `caffeinate` or Amphetamine keep the *system* awake, but closing the lid still sends it to sleep.
 
 LidKeeper flips the `disablesleep` power setting so the Mac really keeps running with the lid shut — on battery, in a bag, with no display — and watches the chip temperature so it never cooks while doing so.
