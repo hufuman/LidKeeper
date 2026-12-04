@@ -1,0 +1,35 @@
+.gitignore
+  s_b15d799c03b586::t_37a1fc80712daf 1-4
+LICENSE
+  s_b15d799c03b586::t_d30116e14354fa 1-21
+README.md
+  s_b15d799c03b586::t_f231056ccdddd5 1-108
+README.zh-CN.md
+  s_b15d799c03b586::t_e3d8ece420c3a5 1-83
+main.swift
+  s_a6d25e5a5bb1ab::t_6b81c8adfeaf39 1-358
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "0d8790742c620aa391c1cf716081005b86272658",
+  "prompts": {},
+  "sessions": {
+    "s_a6d25e5a5bb1ab": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "71e79bc0-984f-417d-9232-903ca57cb12d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "hufuman <hufuman@users.noreply.github.com>"
+    },
+    "s_b15d799c03b586": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2ed4547b-25a6-4aa9-b850-bcf3dde61e72",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "hufuman <hufuman@users.noreply.github.com>"
+    }
+  }
+}
