@@ -46,7 +46,7 @@ Screenshots and a comparison with Amphetamine, KeepingYouAwake and `caffeinate` 
 
 ## Install
 
-1. Download [LidKeeper-1.0.zip](https://dotapps.dev/downloads/LidKeeper-1.0.zip), unzip it and drag **LidKeeper.app** into **Applications**.
+1. Download [LidKeeper-1.0.zip](https://dotapps.dev/downloads/LidKeeper-1.0.zip) (or from [Releases](https://github.com/hufuman/LidKeeper/releases)), unzip it and drag **LidKeeper.app** into **Applications**.
 2. Open it. The app is ad-hoc signed (not notarized), so the first time macOS will refuse — go to **System Settings → Privacy & Security** and click **Open Anyway**.
 3. Click the moon icon in the menu bar and turn on **Stay Awake**. You'll be asked for your admin password once (see below).
 

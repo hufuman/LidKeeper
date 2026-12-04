@@ -39,7 +39,7 @@ LidKeeper 通过 `disablesleep` 电源设置让 Mac 合盖后真正继续运行�
 
 ## 安装
 
-1. 下载 [LidKeeper-1.0.zip](https://dotapps.dev/downloads/LidKeeper-1.0.zip)，解压后把 **LidKeeper.app** 拖进“应用程序”。
+1. 下载 [LidKeeper-1.0.zip](https://dotapps.dev/downloads/LidKeeper-1.0.zip)（或到 [Releases](https://github.com/hufuman/LidKeeper/releases)），解压后把 **LidKeeper.app** 拖进“应用程序”。
 2. 打开。App 是 ad-hoc 签名（未公证），第一次会被拦截：到 **系统设置 → 隐私与安全性** 点 **仍要打开**。
 3. 点菜单栏的月亮图标，打开 **保持唤醒**。首次会要一次管理员密码（原因见下）。
 
