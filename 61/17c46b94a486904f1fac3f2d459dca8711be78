@@ -1,0 +1,21 @@
+README.zh-CN.md
+  s_1af09da72d86e7::t_b0c3a0015a30c4 42-49
+README.md
+  s_1af09da72d86e7::t_b0c3a0015a30c4 49-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "6117c46b94a486904f1fac3f2d459dca8711be78",
+  "prompts": {},
+  "sessions": {
+    "s_1af09da72d86e7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "87c78931-01dd-45c9-b931-d0d6fa4a4419",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "hufuman <hufuman@users.noreply.github.com>"
+    }
+  }
+}
