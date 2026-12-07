@@ -16,6 +16,14 @@
   <a href="README.md">English</a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/hufuman/LidKeeper/releases/latest"><img src="https://img.shields.io/github/v/release/hufuman/LidKeeper?label=release" alt="最新版本"></a>
+  <a href="https://github.com/hufuman/LidKeeper/releases"><img src="https://img.shields.io/github/downloads/hufuman/LidKeeper/total?label=downloads" alt="下载量"></a>
+  <a href="https://github.com/hufuman/homebrew-tap"><img src="https://img.shields.io/badge/brew-hufuman%2Ftap%2Flidkeeper-fbb040?logo=homebrew&logoColor=white" alt="Homebrew"></a>
+  <a href="https://alternativeto.net/software/lidkeeper/"><img src="https://img.shields.io/badge/AlternativeTo-LidKeeper-1e88e5" alt="AlternativeTo"></a>
+  <a href="https://github.com/hufuman/LidKeeper/stargazers"><img src="https://img.shields.io/github/stars/hufuman/LidKeeper?style=flat" alt="GitHub stars"></a>
+</p>
+
 ---
 
 ## 为什么需要它
@@ -54,6 +62,8 @@ brew install --cask hufuman/tap/lidkeeper
 3. 点菜单栏的月亮图标，打开 **保持唤醒**。首次会要一次管理员密码（原因见下）。
 
 **系统要求**：macOS 13 Ventura 及以上，Apple Silicon（M1 及更新）。
+
+觉得好用？欢迎给仓库点个 star，或者去 [AlternativeTo](https://alternativeto.net/software/lidkeeper/) 点个赞，能让更多人发现它。
 
 ## 实现原理
 

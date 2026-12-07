@@ -21,6 +21,11 @@
   <img src="https://img.shields.io/badge/Apple%20Silicon-only-informational" alt="Apple Silicon">
   <img src="https://img.shields.io/badge/Swift-single%20file-orange?logo=swift" alt="Swift">
   <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT">
+  <a href="https://github.com/hufuman/LidKeeper/releases/latest"><img src="https://img.shields.io/github/v/release/hufuman/LidKeeper?label=release" alt="Latest release"></a>
+  <a href="https://github.com/hufuman/LidKeeper/releases"><img src="https://img.shields.io/github/downloads/hufuman/LidKeeper/total?label=downloads" alt="Downloads"></a>
+  <a href="https://github.com/hufuman/homebrew-tap"><img src="https://img.shields.io/badge/brew-hufuman%2Ftap%2Flidkeeper-fbb040?logo=homebrew&logoColor=white" alt="Homebrew"></a>
+  <a href="https://alternativeto.net/software/lidkeeper/"><img src="https://img.shields.io/badge/AlternativeTo-LidKeeper-1e88e5" alt="AlternativeTo"></a>
+  <a href="https://github.com/hufuman/LidKeeper/stargazers"><img src="https://img.shields.io/github/stars/hufuman/LidKeeper?style=flat" alt="GitHub stars"></a>
 </p>
 
 ---
@@ -61,6 +66,8 @@ Or manually:
 3. Click the moon icon in the menu bar and turn on **Stay Awake**. You'll be asked for your admin password once (see below).
 
 **Requirements:** macOS 13 Ventura or later, Apple Silicon (M1 or newer).
+
+Like LidKeeper? Star the repo or give it a like on [AlternativeTo](https://alternativeto.net/software/lidkeeper/) — it helps others find it.
 
 ## How it works
 
