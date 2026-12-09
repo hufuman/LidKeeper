@@ -1,0 +1,20 @@
+main.swift
+  s_e17926db480a99::t_168453da161d5e 62-75,181-182,218-219
+  s_e17926db480a99::t_26a68beba189b6 224-225
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "0fbb43dff4a0d6c85509139c67fae6bf78464b3d",
+  "prompts": {},
+  "sessions": {
+    "s_e17926db480a99": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "44fac7d9-c08b-45d0-b29d-0c1f0924e8d7",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "hufuman <hufuman@users.noreply.github.com>"
+    }
+  }
+}
