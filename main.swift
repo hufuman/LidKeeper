@@ -59,6 +59,20 @@ enum Power {
         return err == nil
     }
 
+    /// Actual system state from `pmset -g` (SleepDisabled); nil if it can't be read
+    static var sleepDisabled: Bool? {
+        let p = Process(); p.executableURL = URL(fileURLWithPath: "/usr/bin/pmset"); p.arguments = ["-g"]
+        let pipe = Pipe(); p.standardOutput = pipe; p.standardError = FileHandle.nullDevice
+        do { try p.run() } catch { return nil }
+        let data = pipe.fileHandleForReading.readDataToEndOfFile(); p.waitUntilExit()
+        guard let out = String(data: data, encoding: .utf8) else { return nil }
+        for line in out.split(separator: "\n") {
+            let parts = line.split(whereSeparator: { $0 == " " || $0 == "\t" })
+            if parts.count >= 2, parts[0] == "SleepDisabled" { return parts[1] == "1" }
+        }
+        return nil
+    }
+
     @discardableResult static func setDisableSleep(_ on: Bool) -> Bool {
         run("/usr/bin/sudo", ["-n", "/usr/bin/pmset", "-a", "disablesleep", on ? "1" : "0"]) == 0
     }
@@ -164,7 +178,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         set { defaults.set(newValue, forKey: "keepAwake") }
     }
     /// Sleep temporarily allowed due to overheating or "Sleep Now"; restored on wake (user intent unchanged)
-    var suspended = false
+    var suspended = false { didSet { suspendedAt = suspended ? Date() : nil } }
+    var suspendedAt: Date?
     var timer: Timer?
     var currentTemp: Double?
     let thresholds = [0, 60, 70, 80, 90, 95]   // 0 = overheat protection off
@@ -200,10 +215,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func tick() {
         currentTemp = reader.maxTemperature()
+        // If we asked to sleep but are still running a minute later (sleep failed, or the wake notification was missed), resume
+        if suspended, let at = suspendedAt, Date().timeIntervalSince(at) > 60 { suspended = false }
         if keepAwake, !suspended, threshold > 0, let t = currentTemp, t >= Double(threshold) {
             notify(L("overheat", Int(t)))
             sleepKeepingPreference()
         }
+        // Reconcile with the real system state: disablesleep can be lost (a failed sudo on wake, a missed wake notification, etc.)
+        if keepAwake, !suspended, Power.sleepDisabled == false { Power.setDisableSleep(true) }
         refresh()
     }
 
