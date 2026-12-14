@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://dotapps.dev/zh-Hans/lidkeeper/"><b>官网</b></a> ·
-  <a href="https://dotapps.dev/downloads/LidKeeper-1.0.zip"><b>下载 v1.0</b></a> ·
+  <a href="https://dotapps.dev/downloads/LidKeeper-1.0.1.zip"><b>下载 v1.0.1</b></a> ·
   <a href="README.md">English</a>
 </p>
 
@@ -57,8 +57,8 @@ brew install --cask hufuman/tap/lidkeeper
 
 或者手动安装：
 
-1. 下载 [LidKeeper-1.0.zip](https://dotapps.dev/downloads/LidKeeper-1.0.zip)（或到 [Releases](https://github.com/hufuman/LidKeeper/releases)），解压后把 **LidKeeper.app** 拖进“应用程序”。
-2. 打开。App 是 ad-hoc 签名（未公证），第一次会被拦截：到 **系统设置 → 隐私与安全性** 点 **仍要打开**。
+1. 下载 [LidKeeper-1.0.1.zip](https://dotapps.dev/downloads/LidKeeper-1.0.1.zip)（或到 [Releases](https://github.com/hufuman/LidKeeper/releases)），解压后把 **LidKeeper.app** 拖进“应用程序”。
+2. 打开。App 已用 Developer ID 签名并通过 Apple 公证，双击即可打开。
 3. 点菜单栏的月亮图标，打开 **保持唤醒**。首次会要一次管理员密码（原因见下）。
 
 **系统要求**：macOS 13 Ventura 及以上，Apple Silicon（M1 及更新）。
@@ -89,7 +89,7 @@ pmset -g | grep SleepDisabled   # 0 表示正常
 ```bash
 git clone https://github.com/hufuman/LidKeeper.git
 cd LidKeeper
-./build.sh            # 编译并 ad-hoc 签名 LidKeeper.app
+./build.sh            # 编译并签名 LidKeeper.app（没有 Developer ID 证书时用 ad-hoc 签名）
 ./build.sh --install  # 同时复制到 /Applications
 ```
 

@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://dotapps.dev/en/lidkeeper/"><b>Website</b></a> ·
-  <a href="https://dotapps.dev/downloads/LidKeeper-1.0.zip"><b>Download v1.0</b></a> ·
+  <a href="https://dotapps.dev/downloads/LidKeeper-1.0.1.zip"><b>Download v1.0.1</b></a> ·
   <a href="README.zh-CN.md">简体中文</a>
 </p>
 
@@ -61,8 +61,8 @@ brew install --cask hufuman/tap/lidkeeper
 
 Or manually:
 
-1. Download [LidKeeper-1.0.zip](https://dotapps.dev/downloads/LidKeeper-1.0.zip) (or from [Releases](https://github.com/hufuman/LidKeeper/releases)), unzip it and drag **LidKeeper.app** into **Applications**.
-2. Open it. The app is ad-hoc signed (not notarized), so the first time macOS will refuse — go to **System Settings → Privacy & Security** and click **Open Anyway**.
+1. Download [LidKeeper-1.0.1.zip](https://dotapps.dev/downloads/LidKeeper-1.0.1.zip) (or from [Releases](https://github.com/hufuman/LidKeeper/releases)), unzip it and drag **LidKeeper.app** into **Applications**.
+2. Open it. The app is signed with a Developer ID and notarized by Apple, so it opens like any other app.
 3. Click the moon icon in the menu bar and turn on **Stay Awake**. You'll be asked for your admin password once (see below).
 
 **Requirements:** macOS 13 Ventura or later, Apple Silicon (M1 or newer).
@@ -93,7 +93,7 @@ Requires the Xcode command line tools (`xcode-select --install`). No Xcode proje
 ```bash
 git clone https://github.com/hufuman/LidKeeper.git
 cd LidKeeper
-./build.sh            # builds and ad-hoc signs LidKeeper.app
+./build.sh            # builds and signs LidKeeper.app (ad-hoc without a Developer ID certificate)
 ./build.sh --install  # also copies it to /Applications
 ```
 
